@@ -6,11 +6,13 @@ Sistema full-stack para a biblioteca da faculdade controlar **alunos, acervo de 
 
 ## 👥 Integrantes
 
-| Nome | RA |
-|---|---|
-| _preencher_ | _preencher_ |
-| _preencher_ | _preencher_ |
-| _preencher_ | _preencher_ |
+- Eduardo Fascina Miranda
+- Gabriel Maia
+- João Pedro Pereira de Lima
+- Matheus Vinicius Meneghello de Oliveira
+- Otavio Sant Anna
+- Victor Teruo Kiqumoto
+- Vitor Augusto Santanna
 
 ## 🔑 Login padrão
 
