@@ -1,0 +1,66 @@
+### Arquivo para testar a API direto no VS Code (extensão REST Client) ou no Visual Studio.
+### Roteiro sugerido para a apresentação: rode de cima para baixo.
+
+@api = http://localhost:5080/api
+
+### 1) Listar alunos (público) -> 200
+GET {{api}}/alunos
+
+### 2) Criar aluno SEM token -> 401
+POST {{api}}/alunos
+Content-Type: application/json
+
+{ "nome": "Teste", "cpf": "386.036.098-10", "ra": "20269999", "validadeCarteirinha": "2027-06-30" }
+
+### 3) Login -> 200 com token (copie o valor de "token" para a variável abaixo)
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "login": "admin", "senha": "Admin@123" }
+
+###
+@token = COLE_O_TOKEN_AQUI
+
+### 4) Criar aluno com dados inválidos -> 400 com as mensagens da biblioteca
+POST {{api}}/alunos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "nome": "Jo", "cpf": "111.111.111-11", "ra": "123", "validadeCarteirinha": "2020-01-01", "email": "sem-arroba" }
+
+### 5) Criar aluno válido -> 201 + cabeçalho Location
+POST {{api}}/alunos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "nome": "Eduarda Lima", "cpf": "386.036.098-10", "ra": "20269999", "validadeCarteirinha": "2027-06-30", "email": "eduarda.lima@aluno.edu.br" }
+
+### 6) Buscar id inexistente -> 404
+GET {{api}}/alunos/9999
+
+### 7) JSON com tipo errado -> 400 (nunca 500)
+POST {{api}}/livros
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "isbn": "9786500020069", "titulo": "Teste", "autor": "Autor Teste", "quantidadeExemplares": "muitos" }
+
+### 8) Empréstimo com prazo de 30 dias -> 400 (máximo 14)
+POST {{api}}/emprestimos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "alunoId": 1, "livroId": 3, "dataEmprestimo": "2026-11-27", "dataPrevistaDevolucao": "2026-12-27" }
+
+### 9) Relacionamento 1:N: empréstimos do aluno 1 -> 200
+GET {{api}}/alunos/1/emprestimos
+
+### 10) Excluir aluno com histórico -> 400 (regra de negócio)
+DELETE {{api}}/alunos/1
+Authorization: Bearer {{token}}
+
+### 11) Relatório de devoluções -> 200
+GET {{api}}/relatorios/devolucoes
+
+### 12) Relatório com período invertido -> 400
+GET {{api}}/relatorios/devolucoes?inicio=2026-12-01&fim=2026-11-01
