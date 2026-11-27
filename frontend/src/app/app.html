@@ -1,0 +1,19 @@
+@if (auth.nomeUsuario()) {
+  <header class="topo">
+    <span class="marca">BiblioCampus</span>
+    <nav>
+      <a routerLink="/emprestimos" routerLinkActive="ativo">Empréstimos</a>
+      <a routerLink="/alunos" routerLinkActive="ativo">Alunos</a>
+      <a routerLink="/livros" routerLinkActive="ativo">Livros</a>
+      <a routerLink="/relatorio" routerLinkActive="ativo">Relatório</a>
+    </nav>
+    <span class="usuario">
+      {{ auth.nomeUsuario() }}
+      <button class="botao" (click)="auth.logout()">Sair</button>
+    </span>
+  </header>
+}
+
+<main class="conteudo">
+  <router-outlet />
+</main>
