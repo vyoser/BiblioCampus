@@ -1,8 +1,12 @@
+using System.Text.RegularExpressions;
+
 namespace BiblioCampus.Validacao;
 
 /// <summary>Regras de validação da entidade Aluno.</summary>
 public static class ValidadorAluno
 {
+    private static readonly Regex PadraoEmail = new(@"^[^@\s]+@[^@\s]+\.[^@\s]+$", RegexOptions.Compiled);
+
     /// <summary>Regra 1: nome obrigatório, entre 3 e 100 caracteres.</summary>
     public static ResultadoValidacao ValidarNome(string? nome)
     {
@@ -77,6 +81,32 @@ public static class ValidadorAluno
             .Combinar(ValidarCpf(cpf))
             .Combinar(ValidarRa(ra))
             .Combinar(ValidarValidadeCarteirinha(validadeCarteirinha, dataReferencia));
+    }
+
+    /// <summary>
+    /// Regra 8 (novo na 1.1.0): e-mail é opcional, mas se for informado
+    /// precisa ter formato válido (nome@dominio.algo) e até 100 caracteres.
+    /// </summary>
+    public static ResultadoValidacao ValidarEmail(string? email)
+    {
+        var resultado = new ResultadoValidacao();
+        if (string.IsNullOrWhiteSpace(email)) return resultado;
+
+        var texto = email.Trim();
+        if (texto.Length > 100 || !PadraoEmail.IsMatch(texto))
+            resultado.AdicionarErro("E-mail inválido. Use o formato nome@dominio.com.");
+
+        return resultado;
+    }
+
+    /// <summary>
+    /// Sobrecarga nova na 1.1.0 que inclui o e-mail.
+    /// A versão antiga (sem e-mail) continua existindo, por isso a mudança é MINOR e não MAJOR.
+    /// </summary>
+    public static ResultadoValidacao Validar(string? nome, string? cpf, string? ra, DateTime? validadeCarteirinha, DateTime dataReferencia, string? email)
+    {
+        return Validar(nome, cpf, ra, validadeCarteirinha, dataReferencia)
+            .Combinar(ValidarEmail(email));
     }
 
     private static bool CpfEhValido(string digitos)
