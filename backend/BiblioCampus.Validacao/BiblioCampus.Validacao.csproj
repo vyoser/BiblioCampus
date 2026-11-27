@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Biblioteca de validação do domínio BiblioCampus.
+    Regra do trabalho (R1): NÃO pode depender de ASP.NET Core nem de EF Core.
+    Por isso este projeto não tem nenhuma PackageReference.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <!-- Metadados do pacote NuGet (R3) -->
+    <PackageId>BiblioCampus.Validacao</PackageId>
+    <Version>1.1.0</Version>
+    <Authors>Grupo BiblioCampus</Authors>
+    <Description>Regras de validação do domínio de biblioteca universitária (Aluno, Livro, Empréstimo).</Description>
+    <PackageTags>validacao;biblioteca;universidade</PackageTags>
+    <PackageReleaseNotes>
+      1.1.0 - Novo ValidadorEmprestimo e validação de e-mail do aluno (funcionalidades novas, compatíveis com 1.0.0 → MINOR).
+      1.0.0 - Versão inicial: ValidadorAluno e ValidadorLivro.
+    </PackageReleaseNotes>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+</Project>
